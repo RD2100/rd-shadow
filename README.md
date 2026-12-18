@@ -1,5 +1,7 @@
 # dsh-plugin-shadow（影子总控）
 
+## 项目概述
+
 > 当多个 DSH 会话同时运行时，影子会话可作为统一管理入口，代表用户查看进度并将任务分派给对应会话。影子运行在独立目录中，仅通过以下五个工具执行操作。
 
 **仓库**：[RD2100/rd-shadow](https://github.com/RD2100/rd-shadow)　**包名**：`dsh-plugin-shadow`
