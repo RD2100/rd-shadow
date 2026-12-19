@@ -84,3 +84,10 @@ node tests/run.mjs          # 全部离线检查（CI 在 ubuntu/windows × Node
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
+
+---
+
+## 项目导航
+
+- [文档地图与当前待办](docs/README.md)
+- [历史归档与往期参考](docs/archive/README.md)
