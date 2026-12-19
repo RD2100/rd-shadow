@@ -89,5 +89,7 @@ MIT，见 [LICENSE](LICENSE)。
 
 ## 项目导航
 
+- [智能体接手说明](AGENTS.md)
 - [文档地图与当前待办](docs/README.md)
 - [历史归档与往期参考](docs/archive/README.md)
+
