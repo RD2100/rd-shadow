@@ -1,5 +1,25 @@
 # dsh-plugin-shadow（影子总控）
 
+## 定位
+
+- 为什么做：在 DSH 里多个项目、多个会话同时推进时，自己盯不过来；影子会话当统一入口，替用户看见、读进度、派活。
+- 给谁用：在 DSH 上同时开多个会话干活的人（以及他们的影子 agent）。
+- 什么算做成：影子能列出工作区与会话、只读查看进度、向目标投递消息并拿到可核对回执；同一次调用重放不重复投递；失败有具名拒绝码、不静默失败；DSH 更新后要么照常工作、要么明确报 runtime-mismatch。验收标准见 docs/overview-design.md §1（G1–G7）。
+- 不做什么：不做审批和出网守卫（已删，ADR-004）；不做工作账本、记忆（ADR-003）；不做重启与续接（属 dsh-plugin-restart）；影子子代理不给完全权限（ADR-009）；不支持无 GUI 的 profile；不保证跨 DSH 版本兼容。
+
+## 现在
+
+- 状态：主线，最新版本 v0.13.3（2026-11-06）；CHANGELOG 有 Unreleased 改动（shadow_create / shadow_archive 等）未发版。
+- 下一步：TASK-08（修本机影子目录，open，需要维护者/用户批准）；Unreleased 发版。
+- 已知坑：DSH 只支持 >=0.2.1-rc.3 <0.2.2，出范围会被禁用；改 lib/*.js 要重启 DSH；只支持带 GUI 的 profile；影子固定 danger-full-access、无审批。
+
+## 入口
+
+- 时间线：[docs/时间线.md](docs/时间线.md)
+- 资料索引：[docs/资料索引.md](docs/资料索引.md)
+- 运行/验证：`node tests/run.mjs`
+- 关键文档：[AGENTS.md](AGENTS.md)、[docs/README.md](docs/README.md)、[docs/decisions.md](docs/decisions.md)
+
 ## 项目概述
 
 > 当多个 DSH 会话同时运行时，影子会话可作为统一管理入口，代表用户查看进度并将任务分派给对应会话。影子运行在独立目录中，仅通过以下五个工具执行操作。
